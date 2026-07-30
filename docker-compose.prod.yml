@@ -28,11 +28,11 @@ services:
     build: 
       context: ./frontend
       dockerfile: Dockerfile.prod
+      args:
+        - REACT_APP_API_URL=http://YOUR_VPS_IP_OR_DOMAIN:5000
     container_name: mern-frontend-prod
     ports:
       - "80:80"
-    environment:
-      - REACT_APP_API_URL=http://localhost:5000
     depends_on:
       - backend
     restart: unless-stopped

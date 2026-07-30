@@ -4,6 +4,10 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install
 COPY . .
+# Accept the build argument
+ARG REACT_APP_API_URL
+# Set it as an environment variable for the build process
+ENV REACT_APP_API_URL=$REACT_APP_API_URL
 # If you have environment variables that need to be baked into the react build,
 # pass them as build arguments or include them in an .env file.
 # Note: For CRA, variables must start with REACT_APP_
